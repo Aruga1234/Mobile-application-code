@@ -1,0 +1,256 @@
+import React from 'react';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { LinearGradient } from 'expo-linear-gradient';
+import { TrendingUp, CircleCheck as CheckCircle, Clock, Target } from 'lucide-react-native';
+
+export default function HomeScreen() {
+  const stats = [
+    { icon: CheckCircle, label: 'Completed', value: '24', color: '#10B981' },
+    { icon: Clock, label: 'Pending', value: '8', color: '#F59E0B' },
+    { icon: Target, label: 'Goals', value: '3', color: '#8B5CF6' },
+    { icon: TrendingUp, label: 'Streak', value: '7 days', color: '#EF4444' },
+  ];
+
+  const recentTasks = [
+    { id: 1, title: 'Review project proposal', completed: true },
+    { id: 2, title: 'Schedule team meeting', completed: false },
+    { id: 3, title: 'Update documentation', completed: false },
+    { id: 4, title: 'Submit timesheet', completed: true },
+  ];
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        {/* Header */}
+        <View style={styles.header}>
+          <Text style={styles.greeting}>Good morning!</Text>
+          <Text style={styles.subtitle}>Ready to be productive today?</Text>
+        </View>
+
+        {/* Stats Cards */}
+        <View style={styles.statsContainer}>
+          {stats.map((stat, index) => (
+            <TouchableOpacity key={index} style={styles.statCard} activeOpacity={0.7}>
+              <LinearGradient
+                colors={[stat.color + '20', stat.color + '10']}
+                style={styles.statGradient}
+              >
+                <View style={[styles.statIcon, { backgroundColor: stat.color + '20' }]}>
+                  <stat.icon size={20} color={stat.color} />
+                </View>
+                <Text style={styles.statValue}>{stat.value}</Text>
+                <Text style={styles.statLabel}>{stat.label}</Text>
+              </LinearGradient>
+            </TouchableOpacity>
+          ))}
+        </View>
+
+        {/* Quick Actions */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Quick Actions</Text>
+          <View style={styles.quickActions}>
+            <TouchableOpacity style={[styles.actionButton, { backgroundColor: '#3B82F6' }]}>
+              <Text style={styles.actionButtonText}>+ Add Task</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={[styles.actionButton, { backgroundColor: '#8B5CF6' }]}>
+              <Text style={styles.actionButtonText}>View Calendar</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* Recent Tasks */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Recent Tasks</Text>
+          <View style={styles.tasksContainer}>
+            {recentTasks.map((task) => (
+              <TouchableOpacity key={task.id} style={styles.taskItem} activeOpacity={0.7}>
+                <View style={styles.taskContent}>
+                  <View style={[
+                    styles.taskCheckbox,
+                    task.completed && styles.taskCheckboxCompleted
+                  ]}>
+                    {task.completed && <CheckCircle size={16} color="#10B981" />}
+                  </View>
+                  <Text style={[
+                    styles.taskTitle,
+                    task.completed && styles.taskTitleCompleted
+                  ]}>
+                    {task.title}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+
+        {/* Motivational Quote */}
+        <View style={styles.quoteContainer}>
+          <LinearGradient
+            colors={['#3B82F6', '#8B5CF6']}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.quoteGradient}
+          >
+            <Text style={styles.quoteText}>
+              "The way to get started is to quit talking and begin doing."
+            </Text>
+            <Text style={styles.quoteAuthor}>— Walt Disney</Text>
+          </LinearGradient>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F9FAFB',
+  },
+  header: {
+    padding: 24,
+    paddingBottom: 16,
+  },
+  greeting: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#111827',
+    marginBottom: 4,
+  },
+  subtitle: {
+    fontSize: 16,
+    color: '#6B7280',
+  },
+  statsContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    paddingHorizontal: 24,
+    gap: 12,
+  },
+  statCard: {
+    flex: 1,
+    minWidth: '45%',
+  },
+  statGradient: {
+    padding: 16,
+    borderRadius: 16,
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+  },
+  statIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 8,
+  },
+  statValue: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#111827',
+    marginBottom: 2,
+  },
+  statLabel: {
+    fontSize: 12,
+    color: '#6B7280',
+    fontWeight: '500',
+  },
+  section: {
+    marginTop: 32,
+    paddingHorizontal: 24,
+  },
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#111827',
+    marginBottom: 16,
+  },
+  quickActions: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  actionButton: {
+    flex: 1,
+    paddingVertical: 16,
+    paddingHorizontal: 20,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  actionButtonText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  tasksContainer: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+  },
+  taskItem: {
+    padding: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F3F4F6',
+  },
+  taskContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  taskCheckbox: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: '#D1D5DB',
+    marginRight: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  taskCheckboxCompleted: {
+    borderColor: '#10B981',
+    backgroundColor: '#F0FDF4',
+  },
+  taskTitle: {
+    flex: 1,
+    fontSize: 16,
+    color: '#111827',
+    fontWeight: '500',
+  },
+  taskTitleCompleted: {
+    color: '#6B7280',
+    textDecorationLine: 'line-through',
+  },
+  quoteContainer: {
+    margin: 24,
+    marginTop: 32,
+    borderRadius: 16,
+    overflow: 'hidden',
+  },
+  quoteGradient: {
+    padding: 24,
+    alignItems: 'center',
+  },
+  quoteText: {
+    fontSize: 16,
+    fontStyle: 'italic',
+    color: '#FFFFFF',
+    textAlign: 'center',
+    lineHeight: 24,
+    marginBottom: 8,
+  },
+  quoteAuthor: {
+    fontSize: 14,
+    color: '#FFFFFF',
+    opacity: 0.8,
+  },
+});
